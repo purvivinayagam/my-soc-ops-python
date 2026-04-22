@@ -1,3 +1,21 @@
+:root {
+    --color-red: #FF1744;
+    --color-blue: #0051FF;
+    --color-yellow: #FFFF00;
+    --color-black: #000000;
+    --color-white: #FFFFFF;
+    --color-green: #00FF41;
+    --color-gray-dark: #1A1A1A;
+    --color-gray-light: #E8E8E8;
+    
+    --border-thick: 6px;
+    --border-extra: 8px;
+    --border-massive: 10px;
+    --spacing-base: 8px;
+    --font-monospace: 'Courier New', monospace;
+    --animation-snappy: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
 html,
 body,
 #app {
@@ -6,8 +24,10 @@ body,
 }
 
 body {
-    font-family: system-ui, -apple-system, sans-serif;
+    font-family: 'Courier New', 'Courier', monospace;
     -webkit-tap-highlight-color: transparent;
+    background-color: #FFFFFF;
+    color: #000000;
 }
 
 /* Tailwind-like utility classes */
@@ -59,6 +79,15 @@ body {
 .bg-marked { background-color: #dcfce7; }
 .bg-black\/50 { background-color: rgba(0, 0, 0, 0.5); }
 
+/* New design system colors */
+.bg-red { background-color: var(--color-red); }
+.bg-blue { background-color: var(--color-blue); }
+.bg-yellow { background-color: var(--color-yellow); }
+.bg-black { background-color: var(--color-black); }
+.bg-green { background-color: var(--color-green); }
+.bg-gray-dark { background-color: var(--color-gray-dark); }
+.bg-gray-light { background-color: var(--color-gray-light); }
+
 .text-white { color: #ffffff; }
 .text-gray-500 { color: #6b7280; }
 .text-gray-600 { color: #4b5563; }
@@ -71,12 +100,31 @@ body {
 .text-amber-800 { color: #92400e; }
 .text-amber-900 { color: #78350f; }
 
+/* New design system text colors */
+.text-red { color: var(--color-red); }
+.text-blue { color: var(--color-blue); }
+.text-yellow { color: var(--color-yellow); }
+.text-black { color: var(--color-black); }
+.text-green { color: var(--color-green); }
+.text-gray-dark { color: var(--color-gray-dark); }
+
 .text-xs { font-size: 0.75rem; line-height: 1rem; }
 .text-sm { font-size: 0.875rem; line-height: 1.25rem; }
 .text-lg { font-size: 1.125rem; line-height: 1.75rem; }
 .text-3xl { font-size: 1.875rem; line-height: 2.25rem; }
 .text-4xl { font-size: 2.25rem; line-height: 2.5rem; }
 .text-5xl { font-size: 3rem; line-height: 1; }
+
+/* New design system typography */
+.text-headline { font-size: 48px; line-height: 1; font-weight: 700; }
+.text-subhead { font-size: 24px; line-height: 1.2; font-weight: 700; }
+.text-body-lg { font-size: 18px; line-height: 1.4; font-weight: 400; }
+.text-body { font-size: 14px; line-height: 1.4; font-weight: 400; }
+.text-label { font-size: 12px; line-height: 1.2; font-weight: 600; text-transform: uppercase; }
+
+.font-mono { font-family: var(--font-monospace); }
+.tracking-wider { letter-spacing: 1px; }
+.tracking-widest { letter-spacing: 2px; }
 
 .font-semibold { font-weight: 600; }
 .font-bold { font-weight: 700; }
@@ -90,6 +138,18 @@ body {
 .border-gray-300 { border-color: #d1d5db; }
 .border-amber-400 { border-color: #fbbf24; }
 .border-marked-border { border-color: #22c55e; }
+
+/* New design system borders (thick and bold) */
+.border-4 { border-width: 4px; }
+.border-6 { border-width: 6px; }
+.border-8 { border-width: 8px; }
+.border-10 { border-width: 10px; }
+
+.border-black { border-color: var(--color-black); }
+.border-red { border-color: var(--color-red); }
+.border-blue { border-color: var(--color-blue); }
+.border-yellow { border-color: var(--color-yellow); }
+.border-gray-light { border-color: var(--color-gray-light); }
 
 .rounded { border-radius: 0.25rem; }
 .rounded-lg { border-radius: 0.5rem; }
@@ -131,6 +191,77 @@ button:disabled {
     cursor: default;
 }
 
+/* New design system button styles */
+
+/* Primary Button (Red with aggressive styling) */
+.btn-primary {
+    background-color: var(--color-red);
+    color: var(--color-white);
+    border: 4px solid var(--color-black);
+    padding: 12px 24px;
+    font-family: var(--font-monospace);
+    font-size: 16px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: all 80ms var(--animation-snappy);
+    transform: skew(-5deg);
+}
+
+.btn-primary:hover:not(:disabled) {
+    transform: skew(-8deg);
+    box-shadow: 2px 2px 0px var(--color-black);
+}
+
+.btn-primary:active:not(:disabled) {
+    padding: 10px 22px;
+    transform: skew(0deg);
+    box-shadow: none;
+}
+
+.btn-primary:disabled {
+    opacity: 0.5;
+    transform: none;
+}
+
+/* Secondary Button (Blue) */
+.btn-secondary {
+    background-color: var(--color-blue);
+    color: var(--color-white);
+    border: 3px solid var(--color-black);
+    padding: 10px 20px;
+    font-family: var(--font-monospace);
+    font-size: 14px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: all 80ms var(--animation-snappy);
+}
+
+.btn-secondary:hover:not(:disabled) {
+    box-shadow: 2px 2px 0px var(--color-black);
+    transform: scale(1.05);
+}
+
+.btn-secondary:active:not(:disabled) {
+    transform: scale(0.98);
+    box-shadow: none;
+}
+
+/* Accent Button (Yellow) */
+.btn-accent {
+    background-color: var(--color-yellow);
+    color: var(--color-black);
+    border: 3px solid var(--color-red);
+    padding: 10px 20px;
+    font-family: var(--font-monospace);
+    font-size: 14px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: all 80ms var(--animation-snappy);
+}
+
 .wrap-break-word {
     word-break: break-word;
 }
@@ -141,6 +272,46 @@ button:disabled {
 
 .leading-tight {
     line-height: 1.25;
+}
+
+/* New design system card styles */
+
+.card {
+    background-color: var(--color-white);
+    border: 4px solid var(--color-black);
+    padding: 20px;
+    box-shadow: 4px 4px 0px var(--color-red);
+    transform: skew(-2deg);
+}
+
+.card h2 {
+    font-family: var(--font-monospace);
+    font-size: 16px;
+    font-weight: bold;
+    margin: 0 0 16px 0;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.card-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.card-list li {
+    font-family: var(--font-monospace);
+    font-size: 14px;
+    line-height: 1.4;
+    margin-bottom: 8px;
+    color: var(--color-black);
+}
+
+.card-list li:before {
+    content: "▌ ";
+    color: var(--color-red);
+    font-weight: bold;
+    margin-right: 6px;
 }
 
 .min-h-\[60px\] {
